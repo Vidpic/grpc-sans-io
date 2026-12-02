@@ -19,8 +19,26 @@ mod h2;
 pub mod hpack;
 mod huffman_table;
 mod metadata;
+mod server;
 mod status;
+mod unary_server;
 
 pub use codec::Compression;
 pub use metadata::{Metadata, MetadataError, MetadataValue};
+pub use server::{Call, Server, ServerConfig, ServerEvent};
 pub use status::{Code, Status};
+pub use unary_server::{MAX_MESSAGE_SIZE, Request, UnaryServer};
+
+/// HTTP/2 stream id of a call.
+pub type StreamId = u32;
+
+/// Error sending on a call.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SendError {
+    /// No such call, or it already finished.
+    UnknownStream,
+    /// The sending side of the call is closed.
+    Closed,
+    /// The response headers were already sent.
+    HeadersSent,
+}
