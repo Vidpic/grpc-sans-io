@@ -13,5 +13,12 @@ extern crate alloc;
 #[cfg(test)]
 extern crate std;
 
+mod codec;
 pub mod hpack;
 mod huffman_table;
+mod metadata;
+mod status;
+
+pub use codec::Compression;
+pub use metadata::{Metadata, MetadataError, MetadataValue};
+pub use status::{Code, Status};

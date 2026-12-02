@@ -29,3 +29,11 @@ rustdoc-args = ["--cfg", "docsrs"]
 
 [lints]
 workspace = true
+
+[dependencies]
+miniz_oxide = { version = "0.9", default-features = false, features = ["with-alloc"], optional = true }
+
+[features]
+default = []
+## gzip and deflate message compression (miniz_oxide, no_std).
+compression = ["dep:miniz_oxide"]
