@@ -1,5 +1,7 @@
 [workspace]
 members = ["grpc-sans-io-build", "interop", "h2spec"]
+# cargo-fuzz builds on nightly with its own flags; keep it out.
+exclude = ["fuzz"]
 
 [workspace.package]
 edition = "2024"

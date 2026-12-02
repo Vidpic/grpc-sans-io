@@ -1,0 +1,45 @@
+[package]
+name = "grpc-sans-io-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+grpc-sans-io = { path = "..", features = ["compression"] }
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "hpack_decode"
+path = "fuzz_targets/hpack_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "server_receive"
+path = "fuzz_targets/server_receive.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "client_receive"
+path = "fuzz_targets/client_receive.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "codec"
+path = "fuzz_targets/codec.rs"
+test = false
+doc = false
+bench = false
