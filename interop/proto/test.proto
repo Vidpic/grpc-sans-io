@@ -1,0 +1,70 @@
+// Test service of the interop test: every kind of call and the features
+// around it (errors, metadata, timeouts, large and compressed messages).
+syntax = "proto3";
+import "google/protobuf/empty.proto";
+
+package interop;
+
+message EchoRequest {
+    string text = 1;
+    bytes payload = 2;
+}
+
+message EchoResponse {
+    string text = 1;
+    bytes payload = 2;
+    // Bytes the server received on this connection so far (grpc-sans-io
+    // server only), to tell whether the request was compressed.
+    uint64 wire_bytes = 3;
+    // grpc-encoding of the request as the server saw it (tonic server only).
+    string encoding = 4;
+}
+
+message CountRequest {
+    uint32 n = 1;     // number of responses
+    uint32 size = 2;  // payload bytes per response
+}
+
+message CountResponse {
+    uint32 index = 1;
+    bytes payload = 2;
+}
+
+message SumRequest { int64 value = 1; }
+
+message SumResponse {
+    int64 sum = 1;
+    uint32 count = 2;
+}
+
+message FailRequest {
+    int32 code = 1;
+    string message = 2;
+}
+
+message SlowRequest { uint32 sleep_ms = 1; }
+
+message SlowResponse {
+    bool has_timeout = 1;
+    uint64 timeout_ms = 2;  // grpc-timeout as the server saw it
+}
+
+service Test {
+    // Unary: returns the request.
+    rpc Echo(EchoRequest) returns (EchoResponse);
+    // Server streaming: n responses.
+    rpc Count(CountRequest) returns (stream CountResponse);
+    // Client streaming: sum of the values. A negative value fails the call
+    // right away, while the client is still sending.
+    rpc Sum(stream SumRequest) returns (SumResponse);
+    // Bidirectional: one response per request, right away.
+    rpc Chat(stream EchoRequest) returns (stream EchoResponse);
+    // Fails with the given code and message; the request's x-* metadata
+    // comes back as t-x-* trailers.
+    rpc Fail(FailRequest) returns (google.protobuf.Empty);
+    // Returns the request's x-* metadata as response headers (and, on the
+    // grpc-sans-io server, as t-x-* trailers).
+    rpc EchoMetadata(google.protobuf.Empty) returns (google.protobuf.Empty);
+    // Sleeps, reports the grpc-timeout the server saw.
+    rpc Slow(SlowRequest) returns (SlowResponse);
+}

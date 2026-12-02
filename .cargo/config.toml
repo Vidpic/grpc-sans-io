@@ -1,0 +1,3 @@
+# MSRV applies to the library only (`just msrv`), not the test harnesses.
+[resolver]
+incompatible-rust-versions = "allow"

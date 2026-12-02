@@ -1,11 +1,16 @@
 [workspace]
-members = ["grpc-sans-io-build"]
+members = ["grpc-sans-io-build", "interop"]
 
 [workspace.package]
 edition = "2024"
 rust-version = "1.85"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/Vidpic/grpc-sans-io"
+
+[workspace.dependencies]
+grpc-sans-io = { path = "." }
+grpc-sans-io-build = { path = "grpc-sans-io-build" }
+prost = "0.14.6"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
