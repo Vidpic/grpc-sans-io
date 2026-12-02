@@ -1,0 +1,19 @@
+syntax = "proto3";
+import "google/protobuf/empty.proto";
+
+package demo.v1;
+
+message EchoRequest { string text = 1; }
+message EchoResponse { string text = 1; }
+
+// An echo service.
+service EchoService {
+    // Says it back.
+    rpc Echo(EchoRequest) returns (EchoResponse);
+    rpc Ping(google.protobuf.Empty) returns (google.protobuf.Empty);
+    rpc Watch(EchoRequest) returns (stream EchoResponse);
+    rpc Upload(stream EchoRequest) returns (EchoResponse);
+    rpc Chat(stream EchoRequest) returns (stream EchoResponse);
+}
+
+service Empty {}

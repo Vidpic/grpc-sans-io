@@ -1,0 +1,17 @@
+[package]
+name = "grpc-sans-io-build"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Code generator for grpc-sans-io: typed service traits, dispatchers and client helpers from .proto files (prost-build)"
+keywords = ["grpc", "protobuf", "codegen", "no-std", "sans-io"]
+categories = ["development-tools::build-utils", "network-programming"]
+
+[lints]
+workspace = true
+
+[dependencies]
+prost-build = "0.14.6"
+heck = "0.5"
