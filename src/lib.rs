@@ -83,3 +83,5 @@ pub enum SendError {
     HeadersSent,
 }
 
+#[cfg(test)]
+mod tests;
