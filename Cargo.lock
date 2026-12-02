@@ -239,6 +239,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "grpc-sans-io-h2spec"
+version = "0.0.0"
+dependencies = [
+ "grpc-sans-io",
+]
+
+[[package]]
 name = "grpc-sans-io-interop"
 version = "0.0.0"
 dependencies = [

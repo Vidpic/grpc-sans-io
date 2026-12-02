@@ -1,5 +1,5 @@
 [workspace]
-members = ["grpc-sans-io-build", "interop"]
+members = ["grpc-sans-io-build", "interop", "h2spec"]
 
 [workspace.package]
 edition = "2024"

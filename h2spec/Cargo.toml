@@ -1,0 +1,11 @@
+[package]
+name = "grpc-sans-io-h2spec"
+version = "0.0.0"
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+grpc-sans-io.workspace = true
