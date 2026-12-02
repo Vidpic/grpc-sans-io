@@ -14,6 +14,8 @@ extern crate alloc;
 extern crate std;
 
 mod codec;
+mod frame;
+mod h2;
 pub mod hpack;
 mod huffman_table;
 mod metadata;
