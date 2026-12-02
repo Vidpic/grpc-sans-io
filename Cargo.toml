@@ -29,7 +29,7 @@ description = "no_std gRPC over HTTP/2, sans-IO: server and client, unary and st
 keywords = ["grpc", "http2", "no-std", "sans-io", "embedded"]
 categories = ["network-programming", "embedded", "no-std"]
 readme = "README.md"
-include = ["/src", "/README.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
+include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
 
 [package.metadata.docs.rs]
 all-features = true
