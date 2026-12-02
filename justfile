@@ -63,7 +63,8 @@ h2spec:
 # Run every cargo-fuzz target for `time` seconds (nightly, cargo-fuzz).
 # Corpora start from the seeds in fuzz/seeds/.
 fuzz time="30":
-    cd fuzz && for t in {{fuzz_targets}}; do \
+    cd fuzz && host=$(rustc +nightly -vV | sed -n 's/^host: //p') && \
+    for t in {{fuzz_targets}}; do \
         mkdir -p corpus/$t && \
-        cargo +nightly fuzz run $t corpus/$t seeds/$t -- -max_total_time={{time}} || exit 1; \
+        cargo +nightly fuzz run --target $host $t corpus/$t seeds/$t -- -max_total_time={{time}} || exit 1; \
     done
